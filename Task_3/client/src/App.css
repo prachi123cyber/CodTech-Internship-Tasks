@@ -1,0 +1,46 @@
+/* client/src/App.css */
+body {
+  background-color: #f3f3f3; /* Light gray background for the whole page */
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  display: flex;
+  justify-content: center; /* Horizontally center the document */
+  padding: 2rem 0; /* Add some space at the top and bottom */
+}
+
+/* The main "document" container */
+.container {
+  width: 850px; /* Fixed width for a paper-like appearance */
+  height: 1100px; /* Fixed height to resemble a page */
+  background-color: white; /* White paper background */
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.3), 0 4px 8px 3px rgba(60, 64, 67, 0.15); /* Subtle shadow for depth */
+  display: flex;
+  flex-direction: column; /* Stack the toolbar and editor vertically */
+}
+
+/* The container for the editor itself */
+.ql-container.ql-snow {
+  flex-grow: 1; /* Allow the editor to fill the remaining space */
+  border: none !important; /* Remove the default border */
+}
+
+/* The actual area where you type */
+.ql-editor {
+  color: black; /* FIX: Make the text color black so it's visible */
+  padding: 1rem; /* Add padding inside the document */
+  font-size: 16px; /* Set a readable font size */
+  line-height: 1.5; /* Improve readability with more line height */
+  overflow-y: auto; /* Allow scrolling within the editor if content is long */
+}
+
+/* Styling for the toolbar at the top */
+.ql-toolbar.ql-snow {
+  display: flex;
+  justify-content: center; /* Center the toolbar icons */
+  border: none !important; /* Remove the default border */
+  border-bottom: 1px solid #e0e0e0 !important; /* Add a subtle separator line */
+  background-color: #f8f9fa; /* Slightly different color for the toolbar */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

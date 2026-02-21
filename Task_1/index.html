@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather API Integration - CodTech Task</title>
+    <style>
+        /* Responsive and modern styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .weather-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .location {
+            color: #777;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .temp {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #d84315; /* CodTech orange accent */
+            margin: 20px 0;
+            line-height: 1;
+        }
+
+        .details {
+            display: flex;
+            justify-content: space-around;
+            color: #555;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .detail-item strong {
+            color: #222;
+        }
+
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="weather-card">
+        <h2>Current Weather</h2>
+        <div class="location">Sawantwadi, Maharashtra</div>
+        
+        <div id="weather-data" class="loading">Connecting to Weather API...</div>
+    </div>
+
+    <script>
+        // 1. Define coordinates and API URL (Open-Meteo is free and requires no key)
+        const latitude = 15.90;
+        const longitude = 73.82;
+        const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+
+        // 2. Target the HTML container
+        const weatherContainer = document.getElementById('weather-data');
+
+        // 3. Fetch the data dynamically
+        fetch(apiUrl)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                // Extract the current weather object from the API response
+                const weather = data.current_weather;
+                
+                // 4. Build the HTML dynamically and display it
+                weatherContainer.innerHTML = `
+                    <div class="temp">${weather.temperature}°C</div>
+                    <div class="details">
+                        <div class="detail-item">
+                            <strong>Wind Speed</strong>
+                            <span>${weather.windspeed} km/h</span>
+                        </div>
+                        <div class="detail-item">
+                            <strong>Wind Direction</strong>
+                            <span>${weather.winddirection}°</span>
+                        </div>
+                    </div>
+                `;
+            })
+            .catch(error => {
+                // Handle errors gracefully
+                weatherContainer.innerHTML = `<p class="error">Failed to load data: ${error.message}</p>`;
+            });
+    </script>
+</body>
+</html>

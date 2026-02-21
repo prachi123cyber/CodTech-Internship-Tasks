@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.chat-container {
+    background: white;
+    width: 400px;
+    height: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+h2 {
+    text-align: center;
+    background: #e65c00; /* Matching the orange from the poster */
+    color: white;
+    margin: 0;
+    padding: 15px;
+}
+
+#messages {
+    list-style-type: none;
+    margin: 0;
+    padding: 15px;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column; /* This allows us to align items left/right */
+}
+
+#messages li {
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+    max-width: 70%;       /* Prevents messages from stretching all the way across */
+    word-wrap: break-word;
+}
+
+/* Styles for messages sent by the current user */
+.sent {
+    background: #285da1; /* Blue background */
+    color: white;
+    align-self: flex-end; /* Push to the right side */
+    border-bottom-right-radius: 4px; /* Give it a chat bubble tail effect */
+}
+
+/* Styles for messages received from others */
+.received {
+    background: #eee; /* Light gray background */
+    color: black;
+    align-self: flex-start; /* Push to the left side */
+    border-bottom-left-radius: 4px;
+}
+
+#form {
+    display: flex;
+    padding: 10px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+}
+
+#input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 10px;
+}
+
+button {
+    background: #285da1; /* Matching the blue from the poster */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e4578;
+}
